@@ -21,7 +21,7 @@ logger:
 
 # --- The component ---------------------------------------------------------
 external_components:
-  - source: github://YOUR_GITHUB_USER/esphome-lvgl-screenshot
+  - source: github://iceninejon/esphome-lvgl9-screenshot
     components: [lvgl_screenshot]
 
 lvgl_screenshot:

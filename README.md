@@ -1,4 +1,4 @@
-# esphome-lvgl-screenshot
+# esphome-lvgl9-screenshot
 
 An [ESPHome](https://esphome.io/) external component that serves a **JPEG screenshot of the live LVGL screen** over HTTP. Point a browser (or `curl`) at `http://<device>:8080/screenshot` and you get a snapshot of exactly what's on the panel — handy for documenting UIs, debugging layouts, or building dashboards remotely without photographing the screen.
 
@@ -24,7 +24,7 @@ This is an **LVGL 9** port of [dcgrove/esphome-lvgl-screenshot](https://github.c
 
 ```yaml
 external_components:
-  - source: github://YOUR_GITHUB_USER/esphome-lvgl-screenshot
+  - source: github://iceninejon/esphome-lvgl9-screenshot
     components: [lvgl_screenshot]
 
 lvgl:
