@@ -1,0 +1,6 @@
+# ESPHome build artifacts (if you compile the example in-place)
+/.esphome/
+/secrets.yaml
+
+# OS / editor
+.DS_Store

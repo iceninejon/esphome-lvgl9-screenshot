@@ -1,0 +1,46 @@
+# Minimal skeleton showing how to enable lvgl_screenshot.
+# Replace the display/board section with your own hardware.
+
+esphome:
+  name: lvgl-screenshot-demo
+
+esp32:
+  board: esp32s3box
+  framework:
+    type: esp-idf      # REQUIRED (Arduino is not supported)
+
+psram:                  # REQUIRED — screenshot buffers live in PSRAM
+  mode: octal
+  speed: 80MHz
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+logger:
+
+# --- The component ---------------------------------------------------------
+external_components:
+  - source: github://YOUR_GITHUB_USER/esphome-lvgl-screenshot
+    components: [lvgl_screenshot]
+
+lvgl_screenshot:
+  port: 8080            # GET http://<device>:8080/screenshot
+
+# --- Your display + LVGL ---------------------------------------------------
+# Provide your own display platform here, e.g. mipi_rgb, ili9xxx, etc.
+# display:
+#   - platform: mipi_rgb
+#     id: my_display
+#     model: SEEED-INDICATOR-D1
+
+lvgl:
+  buffer_size: 100%     # REQUIRED — the screenshot needs a full-frame buffer
+  # displays:
+  #   - my_display
+  pages:
+    - id: main_page
+      widgets:
+        - label:
+            align: CENTER
+            text: "Hello, screenshot!"
